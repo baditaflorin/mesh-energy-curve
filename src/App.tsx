@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { Energy } from "./features/energy/Energy";
 import { appConfig } from "./shared/config";
 
@@ -8,9 +8,6 @@ const STORAGE = {
   energy: `${appConfig.storagePrefix}:energy`,
 };
 
-function readString(key: string, fallback: string): string {
-  return localStorage.getItem(key) ?? fallback;
-}
 function readNumber(key: string, fallback: number): number {
   const raw = localStorage.getItem(key);
   if (raw === null) return fallback;
@@ -19,7 +16,7 @@ function readNumber(key: string, fallback: number): number {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [energy, setEnergy] = useState(() => readNumber(STORAGE.energy, 70));
 
   useEffect(() => {
